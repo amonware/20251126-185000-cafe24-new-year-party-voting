@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe24 호스팅 신년회 회식장소 투표</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><img src="https://via.placeholder.com/120x40/FF6B35/FFFFFF?text=Cafe24" alt="Cafe24"> 호스팅팀 신년회</h1>
+            <p>2024년 신년회 회식장소를 투표로 결정해요! 🎉</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="voting">투표하기</button>
+            <button class="tab-btn" data-tab="results">투표결과</button>
+            <button class="tab-btn" data-tab="board">자유게시판</button>
+        </nav>
+
+        <!-- 투표 섹션 -->
+        <section id="voting" class="tab-content active">
+            <div class="voting-card">
+                <h2>🍽️ 회식장소 투표</h2>
+                <p>원하는 회식장소에 투표해주세요!</p>
+                
+                <form id="voteForm">
+                    <div class="venue-options">
+                        <label class="venue-option">
+                            <input type="radio" name="venue" value="한식당 - 전통한정식">
+                            <div class="venue-card">
+                                <img src="https://picsum.photos/300/200?random=1" alt="한식당">
+                                <h3>한식당 - 전통한정식</h3>
+                                <p>정갈한 한정식으로 새해를 시작해요</p>
+                            </div>
+                        </label>
+                        
+                        <label class="venue-option">
+                            <input type="radio" name="venue" value="이탈리안 레스토랑">
+                            <div class="venue-card">
+                                <img src="https://picsum.photos/300/200?random=2" alt="이탈리안">
+                                <h3>이탈리안 레스토랑</h3>
+                                <p>분위기 좋은 이탈리안 코스요리</p>
+                            </div>
+                        </label>
+                        
+                        <label class="venue-option">
+                            <input type="radio" name="venue" value="일식 오마카세">
+                            <div class="venue-card">
+                                <img src="https://picsum.photos/300/200?random=3" alt="일식">
+                                <h3>일식 오마카세</h3>
+                                <p>신선한 재료로 만든 특별한 오마카세</p>
+                            </div>
+                        </label>
+                        
+                        <label class="venue-option">
+                            <input type="radio" name="venue" value="고기집 - 프리미엄 한우">
+                            <div class="venue-card">
+                                <img src="https://picsum.photos/300/200?random=4" alt="고기집">
+                                <h3>고기집 - 프리미엄 한우</h3>
+                                <p>최고급 한우로 든든한 회식</p>
+                            </div>
+                        </label>
+                        
+                        <label class="venue-option">
+                            <input type="radio" name="venue" value="중식당 - 코스요리">
+                            <div class="venue-card">
+                                <img src="https://picsum.photos/300/200?random=5" alt="중식당">
+                                <h3>중식당 - 코스요리</h3>
+                                <p>다양한 중식 코스로 풍성하게</p>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="voter-info">
+                        <input type="text" id="voterName" placeholder="이름" required>
+                        <input type="email" id="voterEmail" placeholder="이메일 (선택사항)">
+                    </div>
+                    
+                    <button type="submit" class="vote-btn">투표하기 🗳️</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 투표결과 섹션 -->
+        <section id="results" class="tab-content">
+            <div class="results-card">
+                <h2>📊 투표 결과</h2>
+                <div id="votingResults">
+                    <p class="loading">투표 결과를 불러오는 중...</p>
+                </div>
+                <button onclick="loadVotingResults()" class="refresh-btn">결과 새로고침</button>
+            </div>
+        </section>
+
+        <!-- 자유게시판 섹션 -->
+        <section id="board" class="tab-content">
+            <div class="board-card">
+                <h2>💬 자유게시판</h2>
+                
+                <div class="write-post">
+                    <h3>글 작성하기</h3>
+                    <form id="postForm">
+                        <input type="text" id="postTitle" placeholder="제목" required>
+                        <input type="text" id="postAuthor" placeholder="작성자" required>
+                        <textarea id="postContent" placeholder="내용을 입력해주세요..." required></textarea>
+                        <button type="submit">글 등록</button>
+                    </form>
+                </div>
+                
+                <div class="posts-list">
+                    <h3>게시글 목록</h3>
+                    <div id="boardPosts">
+                        <p class="loading">게시글을 불러오는 중...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Cafe24 호스팅팀. 즐거운 신년회 되세요! 🎊</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
